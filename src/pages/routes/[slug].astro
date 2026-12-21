@@ -21,8 +21,8 @@ const wa    = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '916397321825';
 
 const vehicles = [
   { id: 'sedan',     name: 'Sedan',          emoji: '🚗', seats: '4+1', price: route.oneWay,         roundTrip: route.roundTrip },
-  { id: 'ertiga',    name: 'Ertiga',         emoji: '🚐', seats: '6+1', price: Math.round(route.oneWay * 1.28), roundTrip: route.roundTrip ? Math.round(route.roundTrip * 1.28) : null },
-  { id: 'innova',    name: 'Innova Crysta',  emoji: '🚙', seats: '6+1', price: Math.round(route.oneWay * 1.62), roundTrip: route.roundTrip ? Math.round(route.roundTrip * 1.62) : null },
+  { id: 'ertiga',    name: 'Ertiga',         emoji: '🚐', seats: '6+1', price: route.ertiga ?? Math.round(route.oneWay * 1.28), roundTrip: route.ertigaRoundTrip ?? (route.roundTrip ? Math.round(route.roundTrip * 1.28) : null) },
+  { id: 'innova',    name: 'Innova Crysta',  emoji: '🚙', seats: '6+1', price: route.innova ?? Math.round(route.oneWay * 1.62), roundTrip: route.innovaRoundTrip ?? (route.roundTrip ? Math.round(route.roundTrip * 1.62) : null) },
   { id: 'traveller', name: 'Tempo Traveller',emoji: '🚌', seats: '12+1',price: Math.round(route.oneWay * 2.28), roundTrip: null },
 ];
 
@@ -50,7 +50,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   },
   'dehradun-haridwar': {
     routes: [
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Rishikesh Taxi',  href: '/dehradun-to-rishikesh-taxi', price: '₹2,000', duration: '1 hr 15 min', tag: 'Adventure'    },
       { title: 'Jolly Grant Airport Taxi',    href: '/jolly-grant-airport-taxi',price: '₹1,000', duration: '45 min',      tag: 'Airport'      },
       { title: 'Delhi to Haridwar Taxi',      href: '/delhi-to-haridwar-taxi',     price: '₹3,500', duration: '5 hrs',       tag: 'Spiritual'    },
@@ -62,7 +62,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   },
   'dehradun-rishikesh': {
     routes: [
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
       { title: 'Jolly Grant Airport Taxi',    href: '/jolly-grant-airport-taxi',price: '₹1,000', duration: '45 min',      tag: 'Airport'      },
       { title: 'Delhi to Rishikesh Taxi',     href: '/delhi-to-rishikesh-taxi',    price: '₹3,500', duration: '5 hrs 30 min',tag: 'Adventure'    },
@@ -74,7 +74,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   },
   'jolly-grant-airport': {
     routes: [
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
       { title: 'Dehradun to Rishikesh Taxi',  href: '/dehradun-to-rishikesh-taxi', price: '₹2,000', duration: '1 hr 15 min', tag: 'Adventure'    },
       { title: 'Delhi to Dehradun Taxi',      href: '/delhi-to-dehradun-taxi',     price: '₹3,500', duration: '6 hrs',       tag: 'Outstation'   },
@@ -125,7 +125,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
       { title: 'Delhi to Dehradun Taxi',      href: '/delhi-to-dehradun-taxi',     price: '₹3,500', duration: '6 hrs',       tag: 'Outstation'   },
       { title: 'Delhi to Haridwar Taxi',      href: '/delhi-to-haridwar-taxi',     price: '₹3,500', duration: '5 hrs',       tag: 'Spiritual'    },
       { title: 'Delhi to Rishikesh Taxi',     href: '/delhi-to-rishikesh-taxi',    price: '₹3,500', duration: '5 hrs 30 min',tag: 'Adventure'    },
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
     ],
     packages: [
       { title: 'Mussoorie Corbett Nainital',  href: '/packages/mussoorie-corbett-nainital-ranikhet', price: '₹28,999', duration: '5 Days', tag: 'Packages' },
@@ -135,7 +135,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   'chandigarh-dehradun': {
     routes: [
       { title: 'Delhi to Dehradun Taxi',      href: '/delhi-to-dehradun-taxi',     price: '₹3,500', duration: '6 hrs',       tag: 'Outstation'   },
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
       { title: 'Delhi to Mussoorie Taxi',     href: '/delhi-to-mussoorie-taxi',    price: '₹4,500', duration: '6 hrs',       tag: 'Hill Station' },
     ],
@@ -146,7 +146,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   },
   'dehradun-dhanaulti': {
     routes: [
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
       { title: 'Dehradun to Rishikesh Taxi',  href: '/dehradun-to-rishikesh-taxi', price: '₹2,000', duration: '1 hr 15 min', tag: 'Adventure'    },
       { title: 'Jolly Grant Airport Taxi',    href: '/jolly-grant-airport-taxi',price: '₹1,000', duration: '45 min',      tag: 'Airport'      },
@@ -158,7 +158,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   },
   'dehradun-tehri': {
     routes: [
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Rishikesh Taxi',  href: '/dehradun-to-rishikesh-taxi', price: '₹2,000', duration: '1 hr 15 min', tag: 'Adventure'    },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
       { title: 'Jolly Grant Airport Taxi',    href: '/jolly-grant-airport-taxi',price: '₹1,000', duration: '45 min',      tag: 'Airport'      },
@@ -170,7 +170,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   },
   'dehradun-chakrata': {
     routes: [
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Rishikesh Taxi',  href: '/dehradun-to-rishikesh-taxi', price: '₹2,000', duration: '1 hr 15 min', tag: 'Adventure'    },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
       { title: 'Jolly Grant Airport Taxi',    href: '/jolly-grant-airport-taxi',price: '₹1,000', duration: '45 min',      tag: 'Airport'      },
@@ -183,7 +183,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
   'dehradun-delhi': {
     routes: [
       { title: 'Delhi to Dehradun Taxi',      href: '/delhi-to-dehradun-taxi',     price: '₹3,500', duration: '6 hrs',       tag: 'Outstation'   },
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
       { title: 'Chandigarh to Dehradun Taxi', href: '/chandigarh-to-dehradun-taxi',price: '₹3,500', duration: '5 hrs',       tag: 'Outstation'   },
     ],
@@ -196,7 +196,7 @@ const relatedMap: Record<string, { routes: any[]; packages: any[] }> = {
     routes: [
       { title: 'Chandigarh to Dehradun Taxi', href: '/chandigarh-to-dehradun-taxi',price: '₹3,500', duration: '5 hrs',       tag: 'Outstation'   },
       { title: 'Delhi to Dehradun Taxi',      href: '/delhi-to-dehradun-taxi',     price: '₹3,500', duration: '6 hrs',       tag: 'Outstation'   },
-      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station' },
+      { title: 'Dehradun to Mussoorie Taxi',  href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station' },
       { title: 'Dehradun to Haridwar Taxi',   href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'    },
     ],
     packages: [
