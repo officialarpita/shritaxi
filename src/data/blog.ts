@@ -226,7 +226,7 @@ Book your Char Dham Yatra taxi at +91 6397321825 or WhatsApp us with your travel
       },
       {
         q: 'How far is Mussoorie from Dehradun and what is the taxi fare?',
-        a: 'Mussoorie is 35 km from Dehradun — approximately a 1 to 1.5 hour drive. Shri Taxi charges ₹1,500 one way for a Sedan and ₹2,500 for an Innova Crysta. Round trip with 4 hours of sightseeing starts at ₹3,500.',
+        a: 'Mussoorie is 35 km from Dehradun — approximately a 1 to 1.5 hour drive. Shri Taxi charges ₹1,700 one way for a Sedan and ₹3,000 for an Innova Crysta. Round trip with 4 hours of sightseeing starts at ₹3,100.',
       },
       {
         q: 'What is the best hill station near Dehradun for a weekend trip?',
@@ -242,7 +242,7 @@ Here are our top 10 recommendations — all easily reachable by taxi from Dehrad
 
 ## 1. Mussoorie — The Queen of Hills
 
-**Distance:** 35 km | **Drive time:** 1-1.5 hours | **Taxi fare:** ₹1,500 one way
+**Distance:** 35 km | **Drive time:** 1-1.5 hours | **Taxi fare:** ₹1,700 one way
 
 The most popular weekend destination from Dehradun. Mall Road, Kempty Falls, Gun Hill and Lal Tibba offer classic hill station charm. Visit Landour for a quieter, more authentic experience — the old cantonment area has stunning walks, bakeries and views.
 
@@ -314,7 +314,7 @@ Known as the "Thousand-fold Spring," Sahastradhara has sulphur springs with ther
 
 ## 10. Landour — Mussoorie's Quieter Twin
 
-**Distance:** 38 km | **Drive time:** 1.5 hours | **Taxi fare:** ₹1,500 one way
+**Distance:** 38 km | **Drive time:** 1.5 hours | **Taxi fare:** ₹1,700 one way
 
 Just above Mussoorie, Landour is a world apart. The Char Dukan, Lal Tibba, Sister's Bazaar and the Landour Bakehouse offer a gentler, more contemplative hill experience. Ruskin Bond lives here — and you will understand why when you visit.
 
@@ -331,7 +331,7 @@ Shri Taxi provides experienced local pahadi drivers who know every mountain road
   {
     slug: 'dehradun-to-mussoorie-taxi-guide',
     title: 'Dehradun to Mussoorie by Taxi — Route, Fare & Travel Tips',
-    description: 'Complete guide to travelling from Dehradun to Mussoorie by taxi. Fixed fares starting ₹1,500, scenic route details, best time to visit and what to see along the way.',
+    description: 'Complete guide to travelling from Dehradun to Mussoorie by taxi. Fixed fares starting ₹1,700, scenic route details, best time to visit and what to see along the way.',
     date: '2026-05-20',
     author: 'Shri Taxi Team',
     category: 'Travel Guide',
@@ -340,7 +340,7 @@ Shri Taxi provides experienced local pahadi drivers who know every mountain road
     faqs: [
       {
         q: 'What is the taxi fare from Dehradun to Mussoorie?',
-        a: 'Shri Taxi charges ₹1,500 one way for a Sedan and ₹2,500 for an Innova Crysta from Dehradun to Mussoorie. Round trip fares with 4 hours sightseeing start at ₹3,500 for a Sedan. All fares include driver, fuel, toll and parking.',
+        a: 'Shri Taxi charges ₹1,700 one way for a Sedan and ₹3,000 for an Innova Crysta from Dehradun to Mussoorie. Round trip fares with 4 hours sightseeing start at ₹3,100 for a Sedan. All fares include driver, fuel, toll and parking.',
       },
       {
         q: 'How far is Mussoorie from Dehradun and how long does the drive take?',
@@ -368,11 +368,11 @@ A second route goes via Mussoorie Road through Picture Palace — slightly longe
 
 ## Taxi Fares — Dehradun to Mussoorie
 
-**Sedan (Dzire/Baleno):** ₹1,500 one way | ₹3,500 round trip
+**Sedan (Dzire/Baleno):** ₹1,700 one way | ₹3,100 round trip
 
-**Ertiga:** ₹2,000 one way | ₹4,000 round trip
+**Ertiga:** ₹2,300 one way | ₹4,100 round trip
 
-**Innova Crysta:** ₹2,500 one way | ₹5,000 round trip
+**Innova Crysta:** ₹3,000 one way | ₹5,400 round trip
 
 All fares include driver, fuel, toll and parking. No hidden charges. Round trip includes 4 hours of sightseeing time in Mussoorie.
 
@@ -422,7 +422,7 @@ Book your taxi with Shri Taxi at +91 6397321825. Our pahadi drivers know every c
       },
       {
         q: 'How do I get from Jolly Grant Airport to Mussoorie?',
-        a: 'Shri Taxi charges ₹2,200 (Sedan), ₹2,800 (Ertiga) or ₹3,500 (Innova Crysta) from Jolly Grant Airport to Mussoorie. The drive takes approximately 1.5 to 2 hours. Pre-booking is recommended, especially during Char Dham season.',
+        a: 'Shri Taxi charges ₹2,700 (Sedan), ₹3,300 (Ertiga) or ₹4,000 (Innova Crysta) from Jolly Grant Airport to Mussoorie. The drive takes approximately 1.5 to 2 hours. Pre-booking is recommended, especially during Char Dham season.',
       },
       {
         q: 'Does the taxi wait if my flight is delayed at Jolly Grant Airport?',
@@ -448,7 +448,7 @@ Sedan ₹1,000 | Ertiga ₹1,400 | Innova Crysta ₹1,800
 
 **To Mussoorie:**
 
-Sedan ₹2,200 | Ertiga ₹2,800 | Innova Crysta ₹3,500
+Sedan ₹2,700 | Ertiga ₹3,300 | Innova Crysta ₹4,000
 
 **To Rishikesh:**
 

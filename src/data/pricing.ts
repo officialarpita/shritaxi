@@ -21,6 +21,12 @@ export interface Transfer {
   oneWay: number;
   roundTrip: number | null;
   dayTrip?: number;
+  /** Optional explicit Ertiga/Innova prices. When set, route pages and the popular-routes table show
+   *  these; when absent they fall back to the sedan-multiplier estimate (Ertiga x1.28, Innova x1.62). */
+  ertiga?: number;
+  innova?: number;
+  ertigaRoundTrip?: number;
+  innovaRoundTrip?: number;
   tag: string;
   note: string;
   seoTitle: string;
@@ -101,7 +107,7 @@ export const transferRates = {
   // Dehradun ↔ Delhi / Chandigarh
   dehradunDelhi: { sedan: 3500, ertiga: 4500, innova: 5670, traveller: 8000 },
   // Dehradun → Mussoorie (day trip rate)
-  dehradunMussoorie: { sedan: 1500, ertiga: 2000, innova: 2500, traveller: 4000 },
+  dehradunMussoorie: { sedan: 1700, ertiga: 2300, innova: 3000, traveller: 4000 },
   // Delhi → Mussoorie (extra ₹1,000 per vehicle)
   delhiMussoorie: { sedan: 4500, ertiga: 5500, innova: 6670, traveller: 9000 },
   // Dehradun → Dhanaulti/Tehri/Chakrata (per day rate)
@@ -137,13 +143,17 @@ export const transfers: Transfer[] = [
     to: 'Mussoorie',
     distance: '35 km',
     duration: '1 hr 30 min',
-    oneWay: 1500,
-    roundTrip: 3500,
+    oneWay: 1700,
+    roundTrip: 3100,
+    ertiga: 2300,
+    innova: 3000,
+    ertigaRoundTrip: 4100,
+    innovaRoundTrip: 5400,
     dayTrip: 3000,
     tag: 'Hill Station',
     note: 'All inclusive · Starting price',
-    seoTitle: 'Dehradun to Mussoorie Taxi | ₹1,500 One Way | ₹3,500 Round Trip',
-    seoDesc: 'Book taxi from Dehradun to Mussoorie at ₹1,500 one way or ₹3,500 round trip. Fixed price, experienced hill drivers, all inclusive.',
+    seoTitle: 'Dehradun to Mussoorie Taxi | ₹1,700 One Way | ₹3,100 Round Trip',
+    seoDesc: 'Book taxi from Dehradun to Mussoorie at ₹1,700 one way or ₹3,100 round trip. Fixed price, experienced hill drivers, all inclusive.',
     group: 'dehradun',
     faqs: [
       { q: 'Which route does the taxi take from Dehradun to Mussoorie?', a: 'Shri Taxi takes the Library Road route via Rajpur for Dehradun to Mussoorie — the most direct and scenic route. The Malsi route is used during peak season when Library Road has heavy traffic.' },

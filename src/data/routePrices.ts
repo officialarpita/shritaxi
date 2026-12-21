@@ -34,19 +34,19 @@ export const routePrices: Record<string, VehiclePrice> = {
   'dehradun_airport':      { sedan_ow:1000,  sedan_rt:1800,  ertiga_ow:1400,  ertiga_rt:2500,  innova_ow:1800,  innova_rt:3200,  tempo:'best' },
   'haridwar_airport':      { sedan_ow:2500,  sedan_rt:4500,  ertiga_ow:3200,  ertiga_rt:5800,  innova_ow:4000,  innova_rt:7200,  tempo:'best' },
   'rishikesh_airport':     { sedan_ow:2200,  sedan_rt:4000,  ertiga_ow:2800,  ertiga_rt:5200,  innova_ow:3500,  innova_rt:6500,  tempo:'best' },
-  'mussoorie_airport':     { sedan_ow:2200,  sedan_rt:4000,  ertiga_ow:2800,  ertiga_rt:5200,  innova_ow:3500,  innova_rt:6500,  tempo:'best' },
+  'mussoorie_airport':     { sedan_ow:2700,  sedan_rt:4900,  ertiga_ow:3300,  ertiga_rt:5900,  innova_ow:4000,  innova_rt:7200,  tempo:'best' },
   'dehradun_isbt_airport': { sedan_ow:1500,  sedan_rt:2800,  ertiga_ow:2000,  ertiga_rt:3700,  innova_ow:3500,  innova_rt:6500,  tempo:'best' },
 
   // Airport PICKUP — show airport parking note
   'airport_dehradun':      { sedan_ow:1000,  sedan_rt:1800,  ertiga_ow:1400,  ertiga_rt:2500,  innova_ow:1800,  innova_rt:3200,  tempo:'best', airportPickup:true },
   'airport_haridwar':      { sedan_ow:2500,  sedan_rt:4500,  ertiga_ow:3200,  ertiga_rt:5800,  innova_ow:4000,  innova_rt:7200,  tempo:'best', airportPickup:true },
   'airport_rishikesh':     { sedan_ow:2200,  sedan_rt:4000,  ertiga_ow:2800,  ertiga_rt:5200,  innova_ow:3500,  innova_rt:6500,  tempo:'best', airportPickup:true },
-  'airport_mussoorie':     { sedan_ow:2200,  sedan_rt:4000,  ertiga_ow:2800,  ertiga_rt:5200,  innova_ow:3500,  innova_rt:6500,  tempo:'best', airportPickup:true },
+  'airport_mussoorie':     { sedan_ow:2700,  sedan_rt:4900,  ertiga_ow:3300,  ertiga_rt:5900,  innova_ow:4000,  innova_rt:7200,  tempo:'best', airportPickup:true },
   'airport_dehradun_isbt': { sedan_ow:1500,  sedan_rt:2800,  ertiga_ow:2000,  ertiga_rt:3700,  innova_ow:3500,  innova_rt:6500,  tempo:'best', airportPickup:true },
 
   // ── FROM DEHRADUN (short/fixed routes) ───────────────────────
-  'dehradun_mussoorie':    { sedan_ow:1500,  sedan_rt:2500,  ertiga_ow:2000,  ertiga_rt:3200,  innova_ow:2500,  innova_rt:4000,  tempo:'best' },
-  'mussoorie_dehradun':    { sedan_ow:1500,  sedan_rt:2500,  ertiga_ow:2000,  ertiga_rt:3200,  innova_ow:2500,  innova_rt:4000,  tempo:'best' },
+  'dehradun_mussoorie':    { sedan_ow:1700,  sedan_rt:3100,  ertiga_ow:2300,  ertiga_rt:4100,  innova_ow:3000,  innova_rt:5400,  tempo:'best' },
+  'mussoorie_dehradun':    { sedan_ow:1700,  sedan_rt:3100,  ertiga_ow:2300,  ertiga_rt:4100,  innova_ow:3000,  innova_rt:5400,  tempo:'best' },
   'dehradun_haridwar':     { sedan_ow:2000,  sedan_rt:3200,  ertiga_ow:2500,  ertiga_rt:4000,  innova_ow:3200,  innova_rt:5200,  tempo:'best' },
   'haridwar_dehradun':     { sedan_ow:2000,  sedan_rt:3200,  ertiga_ow:2500,  ertiga_rt:4000,  innova_ow:3200,  innova_rt:5200,  tempo:'best' },
   'dehradun_rishikesh':    { sedan_ow:2000,  sedan_rt:3200,  ertiga_ow:2500,  ertiga_rt:4000,  innova_ow:3200,  innova_rt:5200,  tempo:'best' },
