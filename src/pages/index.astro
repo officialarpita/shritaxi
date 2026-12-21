@@ -28,7 +28,7 @@ const wa    = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '916397321825';
 
 const topRoutes = [
   { from: 'Jolly Grant Airport', to: 'Dehradun',  price: '₹1,000', img: AirportImg,   href: '/jolly-grant-airport-taxi',  tag: 'Airport',      tagColor: '#0d9488' },
-  { from: 'Dehradun',           to: 'Mussoorie',  price: '₹1,500', img: MussoorieImg, href: '/routes/dehradun-to-mussoorie', tag: 'Hill Station', tagColor: '#3b82f6' },
+  { from: 'Dehradun',           to: 'Mussoorie',  price: '₹1,700', img: MussoorieImg, href: '/routes/dehradun-to-mussoorie', tag: 'Hill Station', tagColor: '#3b82f6' },
   { from: 'Dehradun',           to: 'Haridwar',   price: '₹2,000', img: HaridwarImg,  href: '/routes/dehradun-to-haridwar',  tag: 'Spiritual',    tagColor: '#8b5cf6' },
   { from: 'Delhi NCR',          to: 'Dehradun',   price: '₹3,500', img: DelhiImg,     href: '/routes/delhi-to-dehradun',     tag: 'Outstation',   tagColor: '#f59e0b' },
   { from: 'Delhi NCR',          to: 'Nainital',    price: '₹10,999', img: NainitalImg,  href: '/packages/nainital',            tag: 'Hill Station', tagColor: '#3b82f6' },
@@ -75,13 +75,13 @@ const aeoFaqs = [
   { q: 'What is the taxi fare from Delhi to Dehradun?', a: 'Taxi fare from Delhi to Dehradun is ₹3,500 fixed price one way for Sedan. Ertiga ₹4,500, Innova Crysta ₹5,670 and Tempo Traveller ₹8,000. All prices include driver, fuel, toll and parking. No hidden charges. Available 24/7.' },
   { q: 'Which taxi service is best for Char Dham Yatra 2026?', a: 'Shri Taxi offers Char Dham Yatra packages from Dehradun starting ₹35,999 for Sedan (10 days). All 4 dhams covered — Yamunotri, Gangotri, Kedarnath and Badrinath. Experienced local pahadi drivers. Rated 4.9/5 on Google.' },
   { q: 'What is the taxi fare from Jolly Grant Airport to Dehradun?', a: 'Jolly Grant Airport to Dehradun city taxi fare is ₹1,000 fixed price for Sedan. Available 24/7. No extra charge for late night or early morning pickups. Book via WhatsApp or call +91 6397321825.' },
-  { q: 'How much does a taxi from Dehradun to Mussoorie cost?', a: 'Dehradun to Mussoorie taxi costs ₹1,500 one way or ₹3,500 round trip for Sedan. Distance is 35 km, takes about 1 hour 30 minutes. All inclusive — driver, fuel and toll. No hidden charges.' },
+  { q: 'How much does a taxi from Dehradun to Mussoorie cost?', a: 'Dehradun to Mussoorie taxi costs ₹1,700 one way or ₹3,100 round trip for Sedan. Distance is 35 km, takes about 1 hour 30 minutes. All inclusive — driver, fuel and toll. No hidden charges.' },
   { q: 'Does Shri Taxi pick up from Delhi NCR and Chandigarh?', a: 'Yes. Shri Taxi offers cab pickup from Delhi NCR and Chandigarh at ₹3,500 fixed price one way to Dehradun. Same rate from both cities. Available 24/7. Book via WhatsApp for instant confirmation.' },
 ];
 
 const priceRows = [
   { route: 'Airport → Dehradun',            sedan: '₹1,000',  ertiga: '₹1,200',  innova: '₹1,500',  tag: 'Airport',      color: '#0d9488' },
-  { route: 'Dehradun → Mussoorie',          sedan: '₹1,500',  ertiga: '₹2,000',  innova: '₹2,500',  tag: 'Hill Station', color: '#3b82f6' },
+  { route: 'Dehradun → Mussoorie',          sedan: '₹1,700',  ertiga: '₹2,300',  innova: '₹3,000',  tag: 'Hill Station', color: '#3b82f6' },
   { route: 'Dehradun → Haridwar',           sedan: '₹2,000',  ertiga: '₹2,500',  innova: '₹3,200',  tag: 'Spiritual',    color: '#8b5cf6' },
   { route: 'Dehradun → Rishikesh',          sedan: '₹2,000',  ertiga: '₹2,500',  innova: '₹3,200',  tag: 'Adventure',    color: '#f59e0b' },
   { route: 'Delhi → Dehradun',              sedan: '₹3,500',  ertiga: '₹4,500',  innova: '₹5,670',  tag: 'Outstation',   color: '#fb923c' },
@@ -126,7 +126,7 @@ const priceSchema = {
   provider: { '@type': 'LocalBusiness', name: 'Shri Taxi' },
   offers: [
     { '@type': 'Offer', name: 'Airport Transfer',       price: '1000',  priceCurrency: 'INR' },
-    { '@type': 'Offer', name: 'Dehradun to Mussoorie',  price: '1500',  priceCurrency: 'INR' },
+    { '@type': 'Offer', name: 'Dehradun to Mussoorie',  price: '1700',  priceCurrency: 'INR' },
     { '@type': 'Offer', name: 'Delhi to Dehradun',      price: '3500',  priceCurrency: 'INR' },
     { '@type': 'Offer', name: 'Char Dham Yatra Package',price: '35999', priceCurrency: 'INR' },
   ],
@@ -135,7 +135,7 @@ const priceSchema = {
 
 <Base
   title="Taxi Service in Uttarakhand | Dehradun, Mussoorie, Char Dham & Delhi NCR | Shri Taxi"
-  description="Book taxi in Uttarakhand — Airport ₹1,000 · Mussoorie ₹1,500 · Haridwar ₹2,000 · Delhi to Dehradun ₹3,500 · Char Dham 2026 ₹35,999. No hidden costs. Pahadi drivers. 24/7."
+  description="Book taxi in Uttarakhand — Airport ₹1,000 · Mussoorie ₹1,700 · Haridwar ₹2,000 · Delhi to Dehradun ₹3,500 · Char Dham 2026 ₹35,999. No hidden costs. Pahadi drivers. 24/7."
   canonicalUrl="https://shritaxi.com/"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(localBusinessSchema)} slot="head" />
@@ -175,7 +175,7 @@ const priceSchema = {
 
         <!-- Answer paragraph for SEO/AEO -->
         <p class="aeo-answer">
-          With over <strong>7 years of experience</strong>, <strong>Shri Taxi</strong> provides reliable taxi service across Uttarakhand from Dehradun, Delhi NCR and Chandigarh. Airport transfer starts at <strong>₹1,000</strong>, Dehradun to Mussoorie at <strong>₹1,500</strong>, Haridwar and Rishikesh at <strong>₹2,000</strong>, Delhi to Dehradun at <strong>₹3,500</strong> and Char Dham Yatra from <strong>₹35,999</strong>. All prices include driver, fuel, toll and parking. No hidden costs. Available 24/7.
+          With over <strong>7 years of experience</strong>, <strong>Shri Taxi</strong> provides reliable taxi service across Uttarakhand from Dehradun, Delhi NCR and Chandigarh. Airport transfer starts at <strong>₹1,000</strong>, Dehradun to Mussoorie at <strong>₹1,700</strong>, Haridwar and Rishikesh at <strong>₹2,000</strong>, Delhi to Dehradun at <strong>₹3,500</strong> and Char Dham Yatra from <strong>₹35,999</strong>. All prices include driver, fuel, toll and parking. No hidden costs. Available 24/7.
         </p>
 
         <!-- Trust pills -->

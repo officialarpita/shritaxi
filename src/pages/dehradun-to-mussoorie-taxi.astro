@@ -21,30 +21,30 @@ const route = {
   to: 'Mussoorie',
   distance: '35 km',
   duration: '1 hr 30 min',
-  oneWay: 1500,
-  roundTrip: 3500,
+  oneWay: 1700,
+  roundTrip: 3100,
 };
 
 const faqs = [
-  { q: 'What is the taxi fare from Dehradun to Mussoorie?', a: 'The one-way taxi fare from Dehradun to Mussoorie starts at ₹1,500 for a Sedan. Round trip is ₹3,500. All prices are fixed and inclusive of toll and parking.' },
+  { q: 'What is the taxi fare from Dehradun to Mussoorie?', a: 'The one-way taxi fare from Dehradun to Mussoorie starts at ₹1,700 for a Sedan. Round trip is ₹3,100. All prices are fixed and inclusive of toll and parking.' },
   { q: 'How long does it take to reach Mussoorie from Dehradun?', a: 'It takes approximately 1.5 hours to reach Mussoorie from Dehradun. The distance is 35 km via Mussoorie Road.' },
   { q: 'Which is the best vehicle for Dehradun to Mussoorie?', a: 'For couples or small families, a Sedan is ideal. For larger families, Ertiga or Innova Crysta is recommended as they handle hill roads more comfortably.' },
   { q: 'Is the Mussoorie road safe for travel?', a: 'Yes, Mussoorie Road is well-maintained and safe. Our drivers are experienced locals who know every turn on the hill route.' },
-  { q: 'Can I book a round trip taxi to Mussoorie?', a: 'Yes! Round trip from Dehradun to Mussoorie and back is available at ₹3,500 all inclusive.' },
+  { q: 'Can I book a round trip taxi to Mussoorie?', a: 'Yes! Round trip from Dehradun to Mussoorie and back is available at ₹3,100 all inclusive.' },
 ];
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'TaxiService',
   name: 'Shri Taxi — Dehradun to Mussoorie',
-  description: 'Fixed price taxi from Dehradun to Mussoorie starting ₹1,500. All inclusive, experienced hill drivers.',
+  description: 'Fixed price taxi from Dehradun to Mussoorie starting ₹1,700. All inclusive, experienced hill drivers.',
   url: 'https://shritaxi.com/dehradun-to-mussoorie-taxi',
   telephone: phone,
   areaServed: [{ '@type': 'City', name: 'Dehradun' }, { '@type': 'City', name: 'Mussoorie' }],
   offers: {
     '@type': 'Offer',
     name: 'Dehradun to Mussoorie Taxi',
-    price: '1500',
+    price: '1700',
     priceCurrency: 'INR',
     description: 'One way taxi from Dehradun to Mussoorie — fixed price, all inclusive',
   },
@@ -98,9 +98,9 @@ const priceSchema = {
   name: 'Dehradun to Mussoorie Taxi Service',
   provider: { '@type': 'LocalBusiness', name: 'Shri Taxi' },
   offers: [
-    { '@type': 'Offer', name: 'Sedan', price: '1500', priceCurrency: 'INR' },
-    { '@type': 'Offer', name: 'Ertiga', price: '2000', priceCurrency: 'INR' },
-    { '@type': 'Offer', name: 'Innova Crysta', price: '2500', priceCurrency: 'INR' },
+    { '@type': 'Offer', name: 'Sedan', price: '1700', priceCurrency: 'INR' },
+    { '@type': 'Offer', name: 'Ertiga', price: '2300', priceCurrency: 'INR' },
+    { '@type': 'Offer', name: 'Innova Crysta', price: '3000', priceCurrency: 'INR' },
   ],
 };
 
@@ -116,8 +116,8 @@ const faqSchema = {
 ---
 
 <Base
-  title="Dehradun to Mussoorie Taxi | ₹1,500 Fixed Fare | Shri Taxi"
-  description="Book reliable taxi from Dehradun to Mussoorie at ₹1,500 one way or ₹3,500 round trip. Fixed price, all inclusive, experienced hill drivers. 24/7 available."
+  title="Dehradun to Mussoorie Taxi | ₹1,700 Fixed Fare | Shri Taxi"
+  description="Book reliable taxi from Dehradun to Mussoorie at ₹1,700 one way or ₹3,100 round trip. Fixed price, all inclusive, experienced hill drivers. 24/7 available."
   canonicalUrl="https://shritaxi.com/dehradun-to-mussoorie-taxi"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} slot="head" />
@@ -134,7 +134,7 @@ const faqSchema = {
     <!-- AEO Answer Block -->
     <section class="aeo-block">
       <div class="container">
-        <p class="route-answer">Taxi from Dehradun to Mussoorie costs ₹1,500 one way or ₹3,500 round trip for Sedan. Distance is 35 km, takes approximately 1 hour 30 minutes. All inclusive — driver, fuel and toll. Available 24/7. Book via WhatsApp or call +91 6397321825.</p>
+        <p class="route-answer">Taxi from Dehradun to Mussoorie costs ₹1,700 one way or ₹3,100 round trip for Sedan. Distance is 35 km, takes approximately 1 hour 30 minutes. All inclusive — driver, fuel and toll. Available 24/7. Book via WhatsApp or call +91 6397321825.</p>
         <div class="aeo-trust-strip">
           <span class="trust-pill">⭐ 4.9 Google Rating</span>
           <span class="trust-pill">✓ 30+ Verified Reviews</span>
@@ -157,13 +157,13 @@ const faqSchema = {
         <div class="price-cards">
           <div class="price-card price-card--primary">
             <div class="price-card-label">One Way</div>
-            <div class="price-card-amount">₹1,500</div>
+            <div class="price-card-amount">₹1,700</div>
             <div class="price-card-note">Starting price · Sedan</div>
             <a href={`https://wa.me/${wa}?text=Hi%20Shri%20Taxi%2C%20I%20need%20a%20one%20way%20taxi%20from%20Dehradun%20to%20Mussoorie`} target="_blank" rel="noopener" class="btn btn-whatsapp">Book Now</a>
           </div>
           <div class="price-card">
             <div class="price-card-label">Round Trip</div>
-            <div class="price-card-amount">₹3,500</div>
+            <div class="price-card-amount">₹3,100</div>
             <div class="price-card-note">Starting price · Sedan</div>
             <a href={`https://wa.me/${wa}?text=Hi%20Shri%20Taxi%2C%20I%20need%20a%20round%20trip%20taxi%20Dehradun%20to%20Mussoorie`} target="_blank" rel="noopener" class="btn btn-teal">Book Now</a>
           </div>
@@ -205,8 +205,8 @@ const faqSchema = {
                 </div>
               </div>
               <span>{v.seats}+1</span>
-              <span class="fleet-price">₹{v.id === 'sedan' ? '1,500' : v.id === 'ertiga' ? '1,800' : v.id === 'innova' ? '2,200' : '3,500'}*</span>
-              <span class="fleet-price">₹{v.id === 'sedan' ? '3,500' : v.id === 'ertiga' ? '4,200' : v.id === 'innova' ? '5,200' : '8,000'}*</span>
+              <span class="fleet-price">₹{v.id === 'sedan' ? '1,700' : v.id === 'ertiga' ? '2,300' : v.id === 'innova' ? '3,000' : '3,500'}*</span>
+              <span class="fleet-price">₹{v.id === 'sedan' ? '3,100' : v.id === 'ertiga' ? '4,100' : v.id === 'innova' ? '5,400' : '8,000'}*</span>
               <a href={`https://wa.me/${wa}?text=Hi%20Shri%20Taxi%2C%20I%20need%20${encodeURIComponent(v.name)}%20from%20Dehradun%20to%20Mussoorie`} target="_blank" rel="noopener" class="btn btn-teal btn-sm">Book</a>
             </div>
           ))}

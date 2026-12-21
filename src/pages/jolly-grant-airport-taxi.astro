@@ -15,7 +15,7 @@ const faqs = [
   { q: 'What is the taxi fare from Jolly Grant Airport to Dehradun?', a: 'The taxi fare from Jolly Grant Airport (DED) to Dehradun city is ₹1,000 fixed price. This is all inclusive — no hidden charges.' },
   { q: 'How far is Jolly Grant Airport from Dehradun?', a: 'Jolly Grant Airport is located 27 km from Dehradun city centre. The journey takes approximately 45 minutes.' },
   { q: 'Is there airport pickup available at night?', a: 'Yes! Shri Taxi provides 24/7 airport pickup service including late night and early morning flights. Our driver tracks your flight status.' },
-  { q: 'Can I book airport taxi to Mussoorie, Rishikesh or Haridwar directly?', a: 'Absolutely! We provide direct airport transfers to Mussoorie (₹1,800), Rishikesh (₹2,200), Haridwar (₹2,500) and all Uttarakhand destinations.' },
+  { q: 'Can I book airport taxi to Mussoorie, Rishikesh or Haridwar directly?', a: 'Absolutely! We provide direct airport transfers to Mussoorie (₹2,700), Rishikesh (₹2,200), Haridwar (₹2,500) and all Uttarakhand destinations.' },
   { q: 'Do you provide meet and greet at airport arrivals?', a: 'Yes, our driver will be waiting at the arrivals gate with your name on a placard. We track your flight for delays.' },
 ];
 
@@ -101,7 +101,7 @@ const faqSchema = {
 
 const airportTransfers = [
   { to: 'Dehradun City',   price: '₹1,000', duration: '45 min' },
-  { to: 'Mussoorie',       price: '₹1,800', duration: '2 hrs'  },
+  { to: 'Mussoorie',       price: '₹2,700', duration: '2 hrs'  },
   { to: 'Rishikesh',       price: '₹2,200', duration: '1.5 hrs'},
   { to: 'Haridwar',        price: '₹2,500', duration: '1.5 hrs'},
   { to: 'Uttarkashi',      price: '₹4,500', duration: '5 hrs'  },
@@ -268,7 +268,7 @@ const airportTransfers = [
     <RelatedRoutes
       currentPage="/jolly-grant-airport-taxi"
       routes={[
-    { title: 'Dehradun to Mussoorie Taxi',   href: '/dehradun-to-mussoorie-taxi', price: '₹1,500', duration: '1 hr 30 min', tag: 'Hill Station'},
+    { title: 'Dehradun to Mussoorie Taxi',   href: '/dehradun-to-mussoorie-taxi', price: '₹1,700', duration: '1 hr 30 min', tag: 'Hill Station'},
     { title: 'Dehradun to Haridwar Taxi',    href: '/dehradun-to-haridwar-taxi',  price: '₹2,000', duration: '1 hr 30 min', tag: 'Spiritual'   },
     { title: 'Dehradun to Rishikesh Taxi',   href: '/dehradun-to-rishikesh-taxi', price: '₹2,000', duration: '1 hr 15 min', tag: 'Adventure'   },
     { title: 'Delhi to Dehradun Taxi',       href: '/delhi-to-dehradun-taxi',     price: '₹3,500', duration: '6 hrs',       tag: 'Outstation'  },

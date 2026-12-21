@@ -18,7 +18,7 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'What are the most popular taxi routes from Dehradun?', acceptedAnswer: { '@type': 'Answer', text: 'Most popular routes from Dehradun: Airport (₹1,000), Mussoorie (₹1,500), Haridwar (₹2,000), Rishikesh (₹2,000), Delhi (₹3,500). All fixed price, all inclusive.' } },
+    { '@type': 'Question', name: 'What are the most popular taxi routes from Dehradun?', acceptedAnswer: { '@type': 'Answer', text: 'Most popular routes from Dehradun: Airport (₹1,000), Mussoorie (₹1,700), Haridwar (₹2,000), Rishikesh (₹2,000), Delhi (₹3,500). All fixed price, all inclusive.' } },
     { '@type': 'Question', name: 'What is the taxi fare from Delhi to Dehradun?', acceptedAnswer: { '@type': 'Answer', text: 'Delhi to Dehradun taxi fare is ₹3,500 fixed price for Sedan. Ertiga ₹4,500, Innova Crysta ₹5,670. All inclusive — driver, fuel, toll, parking. Available 24/7.' } },
     { '@type': 'Question', name: 'Does Shri Taxi operate from Chandigarh?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Chandigarh to Dehradun taxi is ₹3,500 fixed price — same as Delhi NCR rate. Available 24/7, all inclusive.' } },
   ],
@@ -27,7 +27,7 @@ const faqSchema = {
 
 <Base
   title="Popular Taxi Routes in Uttarakhand | Dehradun, Delhi & Chandigarh | Shri Taxi"
-  description="Popular taxi routes — Airport ₹1,000 · Mussoorie ₹1,500 · Haridwar ₹2,000 · Delhi to Dehradun ₹3,500. Fixed price, all inclusive, 24/7."
+  description="Popular taxi routes — Airport ₹1,000 · Mussoorie ₹1,700 · Haridwar ₹2,000 · Delhi to Dehradun ₹3,500. Fixed price, all inclusive, 24/7."
   canonicalUrl="https://shritaxi.com/popular-routes"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} slot="head" />
@@ -54,7 +54,7 @@ const faqSchema = {
     <!-- AEO Block -->
     <section class="aeo-block">
       <div class="container">
-        <p class="aeo-answer">Shri Taxi operates popular taxi routes across Uttarakhand from Dehradun, Delhi NCR and Chandigarh. Airport transfer starts at ₹1,000, Mussoorie at ₹1,500, Haridwar and Rishikesh at ₹2,000, Delhi to Dehradun at ₹3,500. All prices fixed, all inclusive — driver, fuel, toll and parking. Available 24/7.</p>
+        <p class="aeo-answer">Shri Taxi operates popular taxi routes across Uttarakhand from Dehradun, Delhi NCR and Chandigarh. Airport transfer starts at ₹1,000, Mussoorie at ₹1,700, Haridwar and Rishikesh at ₹2,000, Delhi to Dehradun at ₹3,500. All prices fixed, all inclusive — driver, fuel, toll and parking. Available 24/7.</p>
       </div>
     </section>
 
@@ -87,7 +87,7 @@ const faqSchema = {
                 <span class="route-table-val">{r.distance}</span>
                 <span class="route-table-val">{r.duration}</span>
                 <span class="route-table-price">₹{r.oneWay.toLocaleString('en-IN')}</span>
-                <span class="route-table-price">₹{Math.round(r.oneWay * 1.62).toLocaleString('en-IN')}</span>
+                <span class="route-table-price">₹{(r.innova ?? Math.round(r.oneWay * 1.62)).toLocaleString('en-IN')}</span>
                 <a href={`/routes/${r.id}`} class="btn btn-teal btn-sm">View →</a>
               </div>
             ))}
@@ -137,7 +137,7 @@ const faqSchema = {
                 <span class="route-table-val">{r.distance}</span>
                 <span class="route-table-val">{r.duration}</span>
                 <span class="route-table-price">₹{r.oneWay.toLocaleString('en-IN')}</span>
-                <span class="route-table-price">₹{Math.round(r.oneWay * 1.62).toLocaleString('en-IN')}</span>
+                <span class="route-table-price">₹{(r.innova ?? Math.round(r.oneWay * 1.62)).toLocaleString('en-IN')}</span>
                 <a href={`/routes/${r.id}`} class="btn btn-teal btn-sm">View →</a>
               </div>
             ))}
@@ -198,7 +198,7 @@ const faqSchema = {
                 <span class="route-table-val">{r.distance}</span>
                 <span class="route-table-val">{r.duration}</span>
                 <span class="route-table-price">₹{r.oneWay.toLocaleString('en-IN')}</span>
-                <span class="route-table-price">₹{Math.round(r.oneWay * 1.62).toLocaleString('en-IN')}</span>
+                <span class="route-table-price">₹{(r.innova ?? Math.round(r.oneWay * 1.62)).toLocaleString('en-IN')}</span>
                 <a href={`/routes/${r.id}`} class="btn btn-teal btn-sm">View →</a>
               </div>
             ))}
