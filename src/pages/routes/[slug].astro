@@ -23,7 +23,7 @@ const vehicles = [
   { id: 'sedan',     name: 'Sedan',          emoji: '🚗', seats: '4+1', price: route.oneWay,         roundTrip: route.roundTrip },
   { id: 'ertiga',    name: 'Ertiga',         emoji: '🚐', seats: '6+1', price: route.ertiga ?? Math.round(route.oneWay * 1.28), roundTrip: route.ertigaRoundTrip ?? (route.roundTrip ? Math.round(route.roundTrip * 1.28) : null) },
   { id: 'innova',    name: 'Innova Crysta',  emoji: '🚙', seats: '6+1', price: route.innova ?? Math.round(route.oneWay * 1.62), roundTrip: route.innovaRoundTrip ?? (route.roundTrip ? Math.round(route.roundTrip * 1.62) : null) },
-  { id: 'traveller', name: 'Tempo Traveller',emoji: '🚌', seats: '12+1',price: Math.round(route.oneWay * 2.28), roundTrip: null },
+  { id: 'traveller', name: 'Tempo Traveller',emoji: '🚌', seats: '12+1',price: null, roundTrip: null }, // Tempo: quoted on request
 ];
 
 const routeFaqs = [
@@ -216,7 +216,7 @@ const schema = {
   description: route.seoDesc,
   url: `https://shritaxi.com/routes/${route.id}`,
   provider: { '@type': 'LocalBusiness', name: 'Shri Taxi', telephone: '+916397321825' },
-  offers: vehicles.map(v => ({ '@type': 'Offer', name: v.name, price: String(v.price), priceCurrency: 'INR', description: `${v.name} taxi from ${route.from} to ${route.to}` })),
+  offers: vehicles.filter(v => v.price !== null).map(v => ({ '@type': 'Offer', name: v.name, price: String(v.price), priceCurrency: 'INR', description: `${v.name} taxi from ${route.from} to ${route.to}` })),
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '30' },
 };
 
@@ -330,8 +330,14 @@ const speakableSchema = {
               <h3 class="vehicle-name">{v.name}</h3>
               <p class="vehicle-seats">{v.seats} passengers</p>
               <div class="vehicle-price">
-                <span class="vehicle-price-amount">₹{v.price.toLocaleString('en-IN')}</span>
-                <span class="vehicle-price-label">one way</span>
+                {v.price === null ? (
+                  <span class="vehicle-price-amount vehicle-price-call">Call for best price</span>
+                ) : (
+                  <>
+                    <span class="vehicle-price-amount">₹{v.price.toLocaleString('en-IN')}</span>
+                    <span class="vehicle-price-label">one way</span>
+                  </>
+                )}
               </div>
               {v.roundTrip && (
                 <p class="vehicle-rt">Round trip: ₹{v.roundTrip.toLocaleString('en-IN')}</p>
@@ -565,4 +571,5 @@ const speakableSchema = {
   .breadcrumb-back { display: none; }
 }
 
+.vehicle-price-call { font-size: 17px; line-height: 1.3; }
 </style>
