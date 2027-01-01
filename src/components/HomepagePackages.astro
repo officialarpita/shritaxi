@@ -81,7 +81,7 @@ const charDhamPkgs = packages.filter(p =>
                   {p.tiers.map(t => (
                     <span class="pkg-vehicle-pill">
                       {t.vehicleId === 'sedan' ? '🚗' : t.vehicleId === 'ertiga' ? '🚐' : t.vehicleId === 'innova' ? '🚙' : '🚌'}
-                      {fmt(t.discounted)}
+                      {t.onRequest ? 'Call for best price' : fmt(t.discounted)}
                     </span>
                   ))}
                 </div>
@@ -143,7 +143,7 @@ const charDhamPkgs = packages.filter(p =>
                     {p.tiers.map(t => (
                       <span class="pkg-vehicle-pill">
                         {t.vehicleId === 'sedan' ? '🚗' : t.vehicleId === 'ertiga' ? '🚐' : t.vehicleId === 'innova' ? '🚙' : '🚌'}
-                        {fmt(t.discounted)}
+                        {t.onRequest ? 'Call for best price' : fmt(t.discounted)}
                       </span>
                     ))}
                   </div>

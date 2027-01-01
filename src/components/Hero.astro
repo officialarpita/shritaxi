@@ -646,6 +646,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAA
       const distKey = approxDistances[toKey] || approxDistances[fromKey];
       const dist = distKey || 150; const multiplier = isRound ? 2 : 1;
       vehiclesEl.innerHTML = vehicles.map(v => {
+        if (v === 'traveller') return `<div class="price-vehicle-item"><span class="price-vehicle-name">${vehicleNames[v]}</span><span class="price-vehicle-amt price-vehicle-best">📞 Call for best price</span></div>`;
         const [low, high] = perKmRanges[v];
         const base_low  = Math.round(dist * low  * multiplier / 100) * 100;
         const base_high = Math.round(dist * high * multiplier / 100) * 100;
