@@ -13,6 +13,8 @@ export interface Vehicle {
   bestFor: string;
   mrpPerDay: number;
   perDay: number;
+  /** Quoted on request (Tempo Traveller) — show "Call for best price" instead of a rate */
+  onRequest?: boolean;
   image: ImageMetadata;
   icon: string;
 }
@@ -61,8 +63,9 @@ export const fleet: Vehicle[] = [
     seats: 12,
     luggage: '10+ bags',
     bestFor: 'Group pilgrimages, corporate outings and large family tours',
-    mrpPerDay: 8999,
-    perDay: 8000,
+    mrpPerDay: 0,
+    perDay: 0,
+    onRequest: true,
     image: travellerImg,
     icon: '🚌',
   },

@@ -65,8 +65,8 @@ export const routePrices: Record<string, VehiclePrice> = {
   'delhi_dehradun':        { sedan_ow:3500,  sedan_rt:6000,  ertiga_ow:4500,  ertiga_rt:7500,  innova_ow:5670,  innova_rt:9000,  tempo:'best' },
   'dehradun_chandigarh':   { sedan_ow:3500,  sedan_rt:6000,  ertiga_ow:4500,  ertiga_rt:7500,  innova_ow:5670,  innova_rt:9000,  tempo:'best' },
   'chandigarh_dehradun':   { sedan_ow:3500,  sedan_rt:6000,  ertiga_ow:4500,  ertiga_rt:7500,  innova_ow:5670,  innova_rt:9000,  tempo:'best' },
-  'haridwar_rishikesh':    { sedan_ow:1000,  sedan_rt:1600,  ertiga_ow:1200,  ertiga_rt:1900,  innova_ow:1500,  innova_rt:2400  },
-  'rishikesh_haridwar':    { sedan_ow:1000,  sedan_rt:1600,  ertiga_ow:1200,  ertiga_rt:1900,  innova_ow:1500,  innova_rt:2400  },
+  'haridwar_rishikesh':    { sedan_ow:1000,  sedan_rt:1600,  ertiga_ow:1200,  ertiga_rt:1900,  innova_ow:1500,  innova_rt:2400, tempo:'best' },
+  'rishikesh_haridwar':    { sedan_ow:1000,  sedan_rt:1600,  ertiga_ow:1200,  ertiga_rt:1900,  innova_ow:1500,  innova_rt:2400, tempo:'best' },
   'delhi_haridwar':        { sedan_ow:3500,  sedan_rt:6000,  ertiga_ow:4500,  ertiga_rt:7500,  innova_ow:5670,  innova_rt:9000,  tempo:'best' },
   'haridwar_delhi':        { sedan_ow:3500,  sedan_rt:6000,  ertiga_ow:4500,  ertiga_rt:7500,  innova_ow:5670,  innova_rt:9000,  tempo:'best' },
   'delhi_rishikesh':       { sedan_ow:3500,  sedan_rt:6000,  ertiga_ow:4500,  ertiga_rt:7500,  innova_ow:5670,  innova_rt:9000,  tempo:'best' },
@@ -381,7 +381,6 @@ export const estimatedRates: Record<string, [number, number]> = {
   sedan:     [15, 18],
   ertiga:    [18, 22],
   innova:    [22, 28],
-  traveller: [28, 35],
 };
 
 // ── APPROXIMATE DISTANCES FROM DEHRADUN (km) ─────────────────────

@@ -10,6 +10,8 @@ export interface PricingTier {
   discounted: number;
   saving: number;
   discountPct: number;
+  /** Quoted on request (Tempo Traveller): templates show "Call for best price" and never a number. */
+  onRequest?: boolean;
 }
 
 export interface Transfer {
@@ -56,7 +58,7 @@ export const vehicleRates = {
   sedan:      { id: 'sedan',     name: 'Sedan (Dzire/Baleno)', seats: 4, perDay: 3999, mrpPerDay: 3999  },
   ertiga:     { id: 'ertiga',    name: 'Maruti Ertiga',        seats: 6, perDay: 4999, mrpPerDay: 4999  },
   innova:     { id: 'innova',    name: 'Toyota Innova Crysta', seats: 6, perDay: 6300, mrpPerDay: 6300  },
-  traveller:  { id: 'traveller', name: 'Tempo Traveller',      seats: 12, perDay: 8999, mrpPerDay: 8999 },
+  traveller:  { id: 'traveller', name: 'Tempo Traveller',      seats: 12, perDay: 0, mrpPerDay: 0 }, // quoted on request — "Call for best price"
 };
 
 // Helper: build pricing tiers for a package
@@ -69,6 +71,9 @@ function tiers(days: number, sedanOverride?: number): PricingTier[] {
   ];
 
   return vehicles.map((v, i) => {
+    if (v.id === 'traveller') {
+      return { vehicleId: v.id, vehicleName: v.name, seats: v.seats, mrp: 0, discounted: 0, saving: 0, discountPct: 0, onRequest: true };
+    }
     const mrp = v.mrpPerDay * days;
     let discounted = Math.round(mrp * 0.9);
 
@@ -101,17 +106,17 @@ export function fmt(n: number): string {
 // ── Transfer pricing by vehicle ──
 export const transferRates = {
   // Dehradun local transfers
-  dehradunLocal: { sedan: 1500, ertiga: 2000, innova: 2500, traveller: 4000 },
+  dehradunLocal: { sedan: 1500, ertiga: 2000, innova: 2500 },
   // Dehradun ↔ Haridwar/Rishikesh
-  dehradunHaridwar: { sedan: 2000, ertiga: 2500, innova: 3200, traveller: 5000 },
+  dehradunHaridwar: { sedan: 2000, ertiga: 2500, innova: 3200 },
   // Dehradun ↔ Delhi / Chandigarh
-  dehradunDelhi: { sedan: 3500, ertiga: 4500, innova: 5670, traveller: 8000 },
+  dehradunDelhi: { sedan: 3500, ertiga: 4500, innova: 5670 },
   // Dehradun → Mussoorie (day trip rate)
-  dehradunMussoorie: { sedan: 1700, ertiga: 2300, innova: 3000, traveller: 4000 },
+  dehradunMussoorie: { sedan: 1700, ertiga: 2300, innova: 3000 },
   // Delhi → Mussoorie (extra ₹1,000 per vehicle)
-  delhiMussoorie: { sedan: 4500, ertiga: 5500, innova: 6670, traveller: 9000 },
+  delhiMussoorie: { sedan: 4500, ertiga: 5500, innova: 6670 },
   // Dehradun → Dhanaulti/Tehri/Chakrata (per day rate)
-  dehradunDayTrip: { sedan: 3599, ertiga: 4499, innova: 5670, traveller: 8000 },
+  dehradunDayTrip: { sedan: 3599, ertiga: 4499, innova: 5670 },
 };
 
 // ── Short Transfers ──
@@ -375,12 +380,11 @@ export const haridwarRishikeshCombo = {
   sedan:      { price: 3999, mrp: 4499 },
   ertiga:     { price: 4999, mrp: 5499 },
   innova:     { price: 5999, mrp: 6499 },
-  traveller:  { price: 8000, mrp: 8999 },
 };
 
 // ── Delhi Char Dham pricing (+₹6,000 on Dehradun rate) ──
 export function delhiCharDhamTiers(dehradunTiers: PricingTier[]): PricingTier[] {
-  return dehradunTiers.map(t => ({
+  return dehradunTiers.map(t => t.onRequest ? t : ({
     ...t,
     mrp: t.mrp + 6000,
     discounted: t.discounted + 6000,

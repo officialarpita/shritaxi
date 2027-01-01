@@ -70,7 +70,7 @@ Shri Taxi offers fixed-price transfers from Delhi to Dehradun with no hidden cha
 
 **Innova Crysta (6+1 seater):** ₹5,670 one way. Premium option with superior comfort, recommended for long journeys.
 
-**Tempo Traveller (12+1 seater):** ₹8,000 one way. For large groups, pilgrim parties or families travelling together.
+**Tempo Traveller (12+1 seater):** Call for best price. For large groups, pilgrim parties or families travelling together.
 
 ## Best Time to Travel
 
@@ -182,7 +182,7 @@ Shri Taxi offers all-inclusive Char Dham packages from Dehradun:
 
 **Innova Crysta:** ₹56,699 for 10 days. Most popular choice — superior comfort for mountain roads, good ground clearance.
 
-**Tempo Traveller:** ₹80,999 for 10 days. Ideal for groups of 7-12 pilgrims.
+**Tempo Traveller:** Call for best price. Ideal for groups of 7-12 pilgrims.
 
 All packages include vehicle, experienced local pahadi driver, fuel, toll, parking and driver night stay allowance. A 10% discount is applied on all packages.
 
