@@ -185,6 +185,12 @@ const vehicleSchema = {
                   </>}
                 </div>
                 <div class="fleet-pricing">
+                  {v.onRequest ? (
+                    <div class="fleet-rate">
+                      <span class="fleet-rate-value fleet-rate-call">Call for best price</span>
+                    </div>
+                  ) : (
+                    <>
                   <div class="fleet-rate">
                     <span class="fleet-rate-value">{fmt(v.mrpPerDay)}</span>
                     <span class="fleet-rate-label">MRP/day</span>
@@ -193,6 +199,8 @@ const vehicleSchema = {
                     <span class="fleet-rate-value fleet-rate-discounted">{fmt(v.perDay)}</span>
                     <span class="fleet-rate-label">After 10% off</span>
                   </div>
+                    </>
+                  )}
                 </div>
                 <p class="fleet-price-note">✓ All inclusive · Driver + fuel + toll</p>
                 <p class="fleet-starts-from">Starts from Dehradun</p>
@@ -331,7 +339,7 @@ const vehicleSchema = {
             <div class="combo-price-card">
               <span class="combo-vehicle">🚌 Tempo Traveller</span>
               <span class="combo-from">From Dehradun</span>
-              <span class="combo-price">{fmt(haridwarRishikeshCombo.traveller.price)}</span>
+              <span class="combo-price combo-price--call">Call for best price</span>
               <a href={`https://wa.me/${wa}?text=Hi%20Shri%20Taxi%2C%20I%20need%20Haridwar%20%2B%20Rishikesh%20same%20day%20in%20Tempo`} target="_blank" rel="noopener" class="btn btn-teal btn-sm">Book</a>
             </div>
           </div>
@@ -1037,6 +1045,8 @@ const vehicleSchema = {
   .fleet-form-grid { grid-template-columns: 1fr; }
   .fleet-booking-inner { padding: 20px 16px; }
 }
+.fleet-rate-call { font-size: 15px; font-weight: 700; color: var(--teal); }
+.combo-price--call { font-size: 15px; }
 </style>
 
 <script>

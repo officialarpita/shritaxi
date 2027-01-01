@@ -15,7 +15,7 @@ const vehicles = [
   { name: 'Sedan (Dzire/Baleno)', icon: '🚗', seats: '4+1', oneWay: 41999, roundTrip: 41999 },
   { name: 'Maruti Ertiga',        icon: '🚐', seats: '6+1', oneWay: 50999, roundTrip: 50999 },
   { name: 'Toyota Innova Crysta', icon: '🚙', seats: '6+1', oneWay: 62699, roundTrip: 62699 },
-  { name: 'Tempo Traveller',      icon: '🚌', seats: '12+1', oneWay: 86999, roundTrip: 86999 },
+  { name: 'Tempo Traveller',      icon: '🚌', seats: '12+1', oneWay: null, roundTrip: null }, // quoted on request
 ];
 
 const faqs = [
@@ -125,14 +125,22 @@ const faqSchema = {
               <h3 class="pricing-vehicle">{v.name}</h3>
               <p class="pricing-seats">{v.seats} seats</p>
               <div class="pricing-prices">
-                <div class="pricing-row">
-                  <span class="pricing-label">One Way</span>
-                  <span class="pricing-val">{fmt(v.oneWay)}</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-label">Round Trip</span>
-                  <span class="pricing-val">{fmt(v.roundTrip)}</span>
-                </div>
+                {v.oneWay === null ? (
+                  <div class="pricing-row pricing-row--call">
+                    <span class="pricing-val pricing-val--call">Call for best price</span>
+                  </div>
+                ) : (
+                  <>
+                    <div class="pricing-row">
+                      <span class="pricing-label">One Way</span>
+                      <span class="pricing-val">{fmt(v.oneWay)}</span>
+                    </div>
+                    <div class="pricing-row">
+                      <span class="pricing-label">Round Trip</span>
+                      <span class="pricing-val">{fmt(v.roundTrip)}</span>
+                    </div>
+                  </>
+                )}
               </div>
               <p class="pricing-note">✓ All inclusive</p>
               <a href={`https://wa.me/${wa}?text=Hi%20Shri%20Taxi%2C%20I%20need%20${encodeURIComponent(v.name)}%20from%20Delhi%20NCR%20to%20Char%20Dham`} target="_blank" rel="noopener" class="btn btn-whatsapp pricing-btn">Book Now</a>
@@ -255,4 +263,6 @@ details[open] .faq-q { color: var(--teal); }
     max-width: 100vw;
   }
  .loc-strip-inner { gap: 20px; } .loc-ctas { flex-direction: column; } }
+.pricing-row--call { justify-content: center; }
+.pricing-val--call { font-size: 15px; font-weight: 700; color: var(--teal); }
 </style>

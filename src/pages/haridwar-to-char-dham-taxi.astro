@@ -18,7 +18,7 @@ const charDham = tourPackages.find(p => p.id === 'char-dham')!;
 const packages = [ekDham, doDham, charDham];
 
 const faqs = [
-  { q: 'What is the taxi fare for Char Dham Yatra from Haridwar?', a: 'Char Dham Yatra taxi from Haridwar starts at ₹35,999 for Sedan (10 days), ₹44,999 for Ertiga, ₹56,699 for Innova Crysta and ₹80,999 for Tempo Traveller. Same rate as Dehradun. All inclusive.' },
+  { q: 'What is the taxi fare for Char Dham Yatra from Haridwar?', a: 'Char Dham Yatra taxi from Haridwar starts at ₹35,999 for Sedan (10 days), ₹44,999 for Ertiga, ₹56,699 for Innova Crysta. For Tempo Traveller (12+1), call for best price. Same rate as Dehradun. All inclusive.' },
   { q: 'How long is Haridwar to Char Dham circuit?', a: 'The complete Char Dham circuit from Haridwar takes 10-12 days covering Yamunotri, Gangotri, Kedarnath and Badrinath. Ek Dham takes 3 days and Do Dham takes 5 days.' },
   { q: 'Is Haridwar a good starting point for Char Dham Yatra?', a: 'Yes! Haridwar is one of the most popular starting points for Char Dham Yatra. Many pilgrims take a train or flight to Haridwar and then proceed by taxi for the yatra.' },
   { q: 'What is the difference between Haridwar and Dehradun rates?', a: 'Char Dham Yatra rates from Haridwar are the same as Dehradun rates. The distance difference is minimal so we charge the same fixed price from both cities.' },
@@ -160,9 +160,15 @@ const faqSchema = {
                       <span class="cd-seats">({t.seats}+1)</span>
                     </span>
                     <div class="cd-price-group">
+                      {t.onRequest ? (
+                        <span class="cd-final cd-final--call">Call for best price</span>
+                      ) : (
+                        <>
                       <span class="cd-mrp">{fmt(t.mrp)}</span>
                       <span class="cd-final">{fmt(t.discounted)}</span>
                       <span class="cd-save">Save {fmt(t.saving)}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -320,4 +326,5 @@ details[open] .faq-q { color: var(--teal); }
     max-width: 100vw;
   }
  .loc-strip-inner { gap: 20px; } .loc-ctas { flex-direction: column; } .cd-pricing { grid-template-columns: 1fr; } .cd-actions { grid-template-columns: 1fr; } }
+.cd-final--call { font-size: 14px; }
 </style>

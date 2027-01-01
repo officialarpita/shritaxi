@@ -32,7 +32,7 @@ const cities = [
 
 const faqs = [
   { q: 'When does Char Dham Yatra 2026 open?', a: 'Char Dham Yatra 2026 typically opens in April-May. Yamunotri and Gangotri open on Akshaya Tritiya, while Kedarnath and Badrinath open a few days later. The season closes in October-November.' },
-  { q: 'What is the taxi fare for Char Dham Yatra from Dehradun?', a: 'Char Dham Yatra taxi from Dehradun starts at ₹35,999 for Sedan (10 days), ₹44,999 for Ertiga, ₹56,699 for Innova Crysta and ₹80,999 for Tempo Traveller. All prices include 10% discount.' },
+  { q: 'What is the taxi fare for Char Dham Yatra from Dehradun?', a: 'Char Dham Yatra taxi from Dehradun starts at ₹35,999 for Sedan (10 days), ₹44,999 for Ertiga, ₹56,699 for Innova Crysta. For Tempo Traveller (12+1), call for best price. All prices include 10% discount.' },
   { q: 'Is driver experienced for Char Dham routes?', a: 'Yes, all our drivers are experienced local pahadi drivers who have made the Char Dham circuit multiple times. They know every road condition, rest stop and temple timing.' },
   { q: 'What is included in the Char Dham Yatra package?', a: 'Our Char Dham package includes cab with experienced driver, fuel charges, toll, parking and all taxes. Hotel accommodation is arranged separately as per your preference.' },
   { q: 'Can I customize the Char Dham itinerary?', a: 'Yes! We can customize the itinerary based on your pace and preferences. Extra days can be added at the per day rate of your chosen vehicle.' },
@@ -231,9 +231,15 @@ const faqSchema = {
                     <span class="cd-tier-seats">({t.seats}+1)</span>
                   </span>
                   <div class="cd-tier-prices">
+                    {t.onRequest ? (
+                      <span class="cd-tier-final cd-tier-final--call">Call for best price</span>
+                    ) : (
+                      <>
                     <span class="cd-tier-mrp">{fmt(t.mrp)}</span>
                     <span class="cd-tier-final">{fmt(t.discounted)}</span>
                     <span class="cd-tier-save">Save {fmt(t.saving)}</span>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
@@ -247,9 +253,15 @@ const faqSchema = {
                     <span class="cd-tier-seats">({t.seats}+1)</span>
                   </span>
                   <div class="cd-tier-prices">
+                    {t.onRequest ? (
+                      <span class="cd-tier-final cd-tier-final--call">Call for best price</span>
+                    ) : (
+                      <>
                     <span class="cd-tier-mrp">{fmt(t.mrp)}</span>
                     <span class="cd-tier-final">{fmt(t.discounted)}</span>
                     <span class="cd-tier-save">+₹6,000 incl. Delhi transfer</span>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
@@ -283,9 +295,15 @@ const faqSchema = {
                     <span class="cd-tier-seats">({t.seats}+1)</span>
                   </span>
                   <div class="cd-tier-prices">
+                    {t.onRequest ? (
+                      <span class="cd-tier-final cd-tier-final--call">Call for best price</span>
+                    ) : (
+                      <>
                     <span class="cd-tier-mrp">{fmt(t.mrp)}</span>
                     <span class="cd-tier-final">{fmt(t.discounted)}</span>
                     <span class="cd-tier-save">Save {fmt(t.saving)}</span>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
@@ -299,9 +317,15 @@ const faqSchema = {
                     <span class="cd-tier-seats">({t.seats}+1)</span>
                   </span>
                   <div class="cd-tier-prices">
+                    {t.onRequest ? (
+                      <span class="cd-tier-final cd-tier-final--call">Call for best price</span>
+                    ) : (
+                      <>
                     <span class="cd-tier-mrp">{fmt(t.mrp)}</span>
                     <span class="cd-tier-final">{fmt(t.discounted)}</span>
                     <span class="cd-tier-save">+₹6,000 incl. Delhi transfer</span>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
@@ -339,9 +363,15 @@ const faqSchema = {
                     <span class="cd-tier-seats">({t.seats}+1)</span>
                   </span>
                   <div class="cd-tier-prices">
+                    {t.onRequest ? (
+                      <span class="cd-tier-final cd-tier-final--call">Call for best price</span>
+                    ) : (
+                      <>
                     <span class="cd-tier-mrp">{fmt(t.mrp)}</span>
                     <span class="cd-tier-final">{fmt(t.discounted)}</span>
                     <span class="cd-tier-save">Save {fmt(t.saving)}</span>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
@@ -355,9 +385,15 @@ const faqSchema = {
                     <span class="cd-tier-seats">({t.seats}+1)</span>
                   </span>
                   <div class="cd-tier-prices">
+                    {t.onRequest ? (
+                      <span class="cd-tier-final cd-tier-final--call">Call for best price</span>
+                    ) : (
+                      <>
                     <span class="cd-tier-mrp">{fmt(t.mrp)}</span>
                     <span class="cd-tier-final">{fmt(t.discounted)}</span>
                     <span class="cd-tier-save">+₹6,000 incl. Delhi transfer</span>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
@@ -654,4 +690,5 @@ details[open] .faq-q { color: var(--teal); }
 .route-answer { font-size: 16px; color: var(--slate); line-height: 1.75; margin-bottom: 14px; max-width: 860px; }
 .aeo-trust-strip { display: flex; flex-wrap: wrap; gap: 8px; }
 .trust-pill { background: #fff; border: 1px solid #0d9488; color: #0f766e; font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 30px; }
+.cd-tier-final--call { font-size: 14px; }
 </style>

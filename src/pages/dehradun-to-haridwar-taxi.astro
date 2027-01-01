@@ -165,7 +165,7 @@ const faqSchema = {
             { ...fleet[0], oneWay: '₹2,000', rt: '₹3,500' },
             { ...fleet[1], oneWay: '₹2,400', rt: '₹4,200' },
             { ...fleet[2], oneWay: '₹3,000', rt: '₹5,200' },
-            { ...fleet[3], oneWay: '₹4,500', rt: '₹8,000' },
+            { ...fleet[3], oneWay: 'Call for best price', rt: 'Call for best price' }, // Tempo: quoted on request
           ].map(v => (
             <div class="fleet-table-row">
               <div class="fleet-vehicle-info">
@@ -173,8 +173,8 @@ const faqSchema = {
                 <div><strong>{v.name}</strong><span class="fleet-segment">{v.segment}</span></div>
               </div>
               <span>{v.seats}+1</span>
-              <span class="fleet-price">{v.oneWay}*</span>
-              <span class="fleet-price">{v.rt}*</span>
+              <span class={`fleet-price${v.oneWay.startsWith('₹') ? '' : ' fleet-price--call'}`}>{v.oneWay}{v.oneWay.startsWith('₹') ? '*' : ''}</span>
+              <span class={`fleet-price${v.rt.startsWith('₹') ? '' : ' fleet-price--call'}`}>{v.rt}{v.rt.startsWith('₹') ? '*' : ''}</span>
               <a href={`https://wa.me/${wa}?text=Hi%20Shri%20Taxi%2C%20I%20need%20${encodeURIComponent(v.name)}%20from%20Dehradun%20to%20Haridwar`} target="_blank" rel="noopener" class="btn btn-teal btn-sm">Book</a>
             </div>
           ))}
@@ -375,4 +375,5 @@ details[open] .faq-q { color: var(--teal); }
 .route-answer { font-size: 16px; color: var(--slate); line-height: 1.75; margin-bottom: 14px; max-width: 860px; }
 .aeo-trust-strip { display: flex; flex-wrap: wrap; gap: 8px; }
 .trust-pill { background: #fff; border: 1px solid #0d9488; color: #0f766e; font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 30px; }
+.fleet-price--call { font-size: 12px; line-height: 1.3; }
 </style>

@@ -171,9 +171,15 @@ const vLabel = (id: string) =>
                     {p.tiers.map(t => (
                       <div class="pkg-table-row">
                         <span>{vLabel(t.vehicleId)}</span>
+                        {t.onRequest ? (
+                          <span class="t-call">Call for best price</span>
+                        ) : (
+                          <>
                         <span class="t-mrp">{fmt(t.mrp)}</span>
                         <span class="t-price">{fmt(t.discounted)}</span>
                         <span class="t-save">-{fmt(t.saving)}</span>
+                          </>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -231,9 +237,15 @@ const vLabel = (id: string) =>
                   {p.tiers.map(t => (
                     <div class="pkg-table-row">
                       <span>{vLabel(t.vehicleId)}</span>
+                      {t.onRequest ? (
+                        <span class="t-call">Call for best price</span>
+                      ) : (
+                        <>
                       <span class="t-mrp">{fmt(t.mrp)}</span>
                       <span class="t-price t-price--saffron">{fmt(t.discounted)}</span>
                       <span class="t-save">-{fmt(t.saving)}</span>
+                        </>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -294,9 +306,15 @@ const vLabel = (id: string) =>
                   {p.tiers.map(t => (
                     <div class="pkg-table-row">
                       <span>{vLabel(t.vehicleId)}</span>
+                      {t.onRequest ? (
+                        <span class="t-call">Call for best price</span>
+                      ) : (
+                        <>
                       <span class="t-mrp">{fmt(t.mrp)}</span>
                       <span class="t-price t-price--purple">{fmt(t.discounted)}</span>
                       <span class="t-save">-{fmt(t.saving)}</span>
+                        </>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -604,6 +622,7 @@ const vLabel = (id: string) =>
 @media (max-width:380px) {
   .pkg-grid { grid-template-columns:1fr; }
 }
+.t-call { grid-column: span 3; color: var(--teal); font-weight: 800; }
 </style>
 
 <script>

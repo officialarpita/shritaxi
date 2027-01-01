@@ -15,7 +15,7 @@ const vehicles = [
   { name: 'Sedan (Dzire/Baleno)', icon: '🚗', seats: '4+1', oneWay: 3500, roundTrip: 7000 },
   { name: 'Maruti Ertiga',        icon: '🚐', seats: '6+1', oneWay: 4500, roundTrip: 9000 },
   { name: 'Toyota Innova Crysta', icon: '🚙', seats: '6+1', oneWay: 5670, roundTrip: 11340 },
-  { name: 'Tempo Traveller',      icon: '🚌', seats: '12+1', oneWay: 8000, roundTrip: 16000 },
+  { name: 'Tempo Traveller',      icon: '🚌', seats: '12+1', oneWay: null, roundTrip: null }, // quoted on request
 ];
 
 const faqs = [
@@ -158,14 +158,22 @@ const faqSchema = {
               <h3 class="pricing-vehicle">{v.name}</h3>
               <p class="pricing-seats">{v.seats} seats</p>
               <div class="pricing-prices">
-                <div class="pricing-row">
-                  <span class="pricing-label">One Way</span>
-                  <span class="pricing-val">{fmt(v.oneWay)}</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-label">Round Trip</span>
-                  <span class="pricing-val">{fmt(v.roundTrip)}</span>
-                </div>
+                {v.oneWay === null ? (
+                  <div class="pricing-row pricing-row--call">
+                    <span class="pricing-val pricing-val--call">Call for best price</span>
+                  </div>
+                ) : (
+                  <>
+                    <div class="pricing-row">
+                      <span class="pricing-label">One Way</span>
+                      <span class="pricing-val">{fmt(v.oneWay)}</span>
+                    </div>
+                    <div class="pricing-row">
+                      <span class="pricing-label">Round Trip</span>
+                      <span class="pricing-val">{fmt(v.roundTrip)}</span>
+                    </div>
+                  </>
+                )}
               </div>
               <p class="pricing-note">✓ All inclusive</p>
               <a href={`https://wa.me/${wa}?text=Hi%20Shri%20Taxi%2C%20I%20need%20${encodeURIComponent(v.name)}%20from%20Chandigarh%20to%20Dehradun`} target="_blank" rel="noopener" class="btn btn-whatsapp pricing-btn">Book Now</a>
@@ -293,4 +301,6 @@ details[open] .faq-q { color: var(--teal); }
 .route-answer { font-size: 16px; color: var(--slate); line-height: 1.75; margin-bottom: 14px; max-width: 860px; }
 .aeo-trust-strip { display: flex; flex-wrap: wrap; gap: 8px; }
 .trust-pill { background: #fff; border: 1px solid #0d9488; color: #0f766e; font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 30px; }
+.pricing-row--call { justify-content: center; }
+.pricing-val--call { font-size: 15px; font-weight: 700; color: var(--teal); }
 </style>
